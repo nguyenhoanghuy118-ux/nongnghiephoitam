@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nông Sản Sạch - Từ Nông Trại Đến Bàn Ăn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-title { font-family: 'Playfair Display', serif; }
+        .hero-bg {
+            background: linear-gradient(rgba(45, 80, 22, 0.3), rgba(74, 124, 89, 0.3)), url('resources/hero-farm.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .cart-badge {
+            animation: pulse 2s infinite;
+        }
+        .leaf-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234A7C59' fill-opacity='0.05'%3E%3Cpath d='M30 30c0-16.569 13.431-30 30-30v60c-16.569 0-30-13.431-30-30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-gray-50 leaf-pattern">
+    <!-- Header -->
+    <header class="bg-white shadow-sm fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <img src="resources/logo.png" alt="Nông Sản Sạch" class="h-12 w-12 mr-3">
+                    <div>
+                        <h1 class="text-2xl font-bold text-green-800 tracking-tight" style="font-family: 'Playfair Display', serif;">Nông Sản Sạch</h1>
+                        <p class="text-xs text-green-600 font-medium">Từ nông trại đến bàn ăn</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-green-800 font-medium hover:text-green-600 transition-colors">Trang Chủ</a>
+                    <a href="products.html" class="text-gray-700 hover:text-green-600 transition-colors">Sản Phẩm</a>
+                    <a href="cart.html" class="text-gray-700 hover:text-green-600 transition-colors">Giỏ Hàng</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-green-600 transition-colors">Liên Hệ</a>
+                </nav>
+                
+                <!-- Cart & Search -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="Tìm kiếm..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <svg class="absolute left-3 top-2.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div id="user-menu" class="hidden">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                <span id="user-avatar" class="text-sm font-bold text-green-600">K</span>
+                            </div>
+                            <span id="user-name" class="text-sm text-gray-700 font-medium">Khách</span>
+                            <button onclick="logout()" class="text-xs text-red-600 hover:text-red-700 font-medium">Đăng xuất</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Login/Register Buttons -->
+                    <div id="auth-buttons" class="flex items-center space-x-3">
+                        <a href="auth.html" class="text-sm text-green-600 hover:text-green-700 font-medium">Đăng nhập</a>
+                        <a href="auth.html" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
+                            Đăng ký
+                        </a>
+                    </div>
+                    
+                    <button id="cart-btn" class="relative p-2 text-gray-700 hover:text-green-600 transition-colors">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0V19a2 2 0 002 2h7a2 2 0 002-2v-4"></path>
+                        </svg>
+                        <span id="cart-count" class="cart-badge absolute -top-2 -right-2 bg-green-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+        <div class="text-center z-10 max-w-4xl mx-auto px-4">
+            <h1 class="hero-title text-5xl md:text-7xl font-bold mb-6">
+                <span id="typed-text"></span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">
+                Cam kết chất lượng hữu cơ 100% - Từ nông trại đến bàn ăn của bạn
+            </p>
+            <div class="space-x-4">
+                <a href="products.html" class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all transform hover:scale-105 inline-block">
+                    Khám Phá Sản Phẩm
+                </a>
+                <a href="#featured" class="border-2 border-white text-white hover:bg-white hover:text-green-800 px-8 py-4 rounded-lg text-lg font-semibold transition-all inline-block">
+                    Xem Thêm
+                </a>
+            </div>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 animate-bounce">
+            <div class="w-16 h-16 bg-green-400 rounded-full opacity-20"></div>
+        </div>
+        <div class="absolute bottom-20 right-10 animate-pulse">
+            <div class="w-12 h-12 bg-green-300 rounded-full opacity-30"></div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="featured" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Sản Phẩm Nổi Bật</h2>
+                <p class="text-xl text-gray-600">Những loại nông sản tươi ngon nhất từ các nông trại hữu cơ</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="featured-products">
+                <!-- Products will be loaded here -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="products.html" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg text-lg font-semibold transition-all transform hover:scale-105 inline-block">
+                    Xem Tất Cả Sản Phẩm
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Danh Mục Sản Phẩm</h2>
+                <p class="text-xl text-gray-600">Khám phá các loại nông sản theo từng danh mục</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="category-card bg-white rounded-xl p-8 text-center shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Rau Tươi</h3>
+                    <p class="text-gray-600 mb-4">Rau xanh hữu cơ, giàu dinh dưỡng</p>
+                    <a href="products.html?category=vegetables" class="text-green-600 font-semibold hover:text-green-700">Xem chi tiết →</a>
+                </div>
+                
+                <div class="category-card bg-white rounded-xl p-8 text-center shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Củ Quả</h3>
+                    <p class="text-gray-600 mb-4">Củ quả tươi ngon, đa dạng</p>
+                    <a href="products.html?category=root-vegetables" class="text-orange-600 font-semibold hover:text-orange-700">Xem chi tiết →</a>
+                </div>
+                
+                <div class="category-card bg-white rounded-xl p-8 text-center shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
+                    <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Trái Cây</h3>
+                    <p class="text-gray-600 mb-4">Trái cây tự nhiên, ngọt mát</p>
+                    <a href="products.html?category=fruits" class="text-red-600 font-semibold hover:text-red-700">Xem chi tiết →</a>
+                </div>
+                
+                <div class="category-card bg-white rounded-xl p-8 text-center shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Thảo Mộc</h3>
+                    <p class="text-gray-600 mb-4">Thảo mộc tự nhiên, thơm ngon</p>
+                    <a href="products.html?category=herbs" class="text-purple-600 font-semibold hover:text-purple-700">Xem chi tiết →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Vì Sao Chọn Chúng Tôi?</h2>
+                <p class="text-xl text-gray-600">Cam kết chất lượng và dịch vụ vượt trội</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Chất Lượng Hữu Cơ</h3>
+                    <p class="text-gray-600">100% nông sản hữu cơ, không thuốc trừ sâu, không chất bảo quản</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Giao Hàng Nhanh</h3>
+                    <p class="text-gray-600">Giao hàng trong 2-4 giờ, đảm bảo độ tươi ngon của sản phẩm</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Hỗ Trợ Tận Tâm</h3>
+                    <p class="text-gray-600">Đội ngũ chăm sóc khách hàng 24/7, sẵn sàng hỗ trợ mọi thắc mắc</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-semibold text-gray-900">Giỏ Hàng</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <div class="text-center text-gray-500 py-12">
+                <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0V19a2 2 0 002 2h7a2 2 0 002-2v-4"></path>
+                </svg>
+                <p>Giỏ hàng trống</p>
+            </div>
+        </div>
+        
+        <div id="cart-footer" class="border-t p-6">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-lg font-semibold">Tổng cộng:</span>
+                <span id="cart-total" class="text-xl font-bold text-green-600">0đ</span>
+            </div>
+            <button id="checkout-btn" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                Thanh Toán
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <!-- Footer -->
+    <footer class="bg-green-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="resources/app-logo.png" alt="Nông Sản Sạch" class="h-8 w-8 mr-2">
+                        <span class="text-xl font-bold">Nông Sản Sạch</span>
+                    </div>
+                    <p class="text-green-200">Cung cấp nông sản hữu cơ chất lượng cao, từ nông trại đến bàn ăn của bạn.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Sản Phẩm</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li><a href="products.html?category=vegetables" class="hover:text-white transition-colors">Rau Tươi</a></li>
+                        <li><a href="products.html?category=root-vegetables" class="hover:text-white transition-colors">Củ Quả</a></li>
+                        <li><a href="products.html?category=fruits" class="hover:text-white transition-colors">Trái Cây</a></li>
+                        <li><a href="products.html?category=herbs" class="hover:text-white transition-colors">Thảo Mộc</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Dịch Vụ</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li><a href="#" class="hover:text-white transition-colors">Giao Hàng Tận Nơi</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Đặt Hàng Online</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tư Vấn Dinh Dưỡng</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Chăm Sóc Khách Hàng</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Liên Hệ</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li>📍 123 Nông Trại Xanh, TP. HCM</li>
+                        <li>📞 0901 234 567</li>
+                        <li>✉️ info@nongsansach.vn</li>
+                        <li>🌐 www.nongsansach.vn</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-green-800 mt-8 pt-8 text-center text-green-200">
+                <p>&copy; 2024 Nông Sản Sạch. All rights reserved. | Thiết kế với ❤️ cho sức khỏe cộng đồng</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
